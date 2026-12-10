@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Arman</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Full screen / full tab layout */
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100vw;
+      height: 100vh;
+      padding: 28px 20px;
+      position: relative;
+      overflow-y: auto;
+      z-index: 2;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeIn 0.45s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.5rem);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    p.subtext {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    /* Teasing button area */
+    .btn-area {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 520px;
+      height: 150px;
+      position: relative;
+    }
+
+    button {
+      padding: 13px 34px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .btn-yes {
+      background: #22c55e;
+      color: #ffffff;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-no {
+      background: #ef4444;
+      color: #ffffff;
+      z-index: 1;
+    }
+
+    .btn-no:hover {
+      background: #dc2626;
+      transform: scale(1.05);
+    }
+
+  
+   /* ================= SCREEN 2: COMPACT PHOTOS STYLES ========= */
+    #screen2.screen {
+      justify-content: flex-start;
+      padding-top: 18px;
+      padding-bottom: 18px;
+    }
+
+    #screen2 h1 {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      margin-bottom: 4px;
+    }
+
+    #screen2 > p.subtext {
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 1080px;
+      margin-bottom: 12px;
+    }
+
+    .photo-card {
+      width: 96px;
+      height: 112px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .next-question {
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    #screen2 .btn-area {
+      height: 95px;
+    }
+    /* ================= SCREEN 3: COUNTDOWN STYLES ================ */
+    .countdown-label {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .countdown-number {
+      font-size: clamp(5rem, 18vw, 10rem);
+      font-weight: 800;
+      line-height: 1;
+      color: #fbbf24;
+      text-shadow: 0 0 35px rgba(251, 191, 36, 0.45);
+      animation: popCount 0.9s ease;
+    }
+
+    @keyframes popCount {
+      0% { transform: scale(0.4); opacity: 0; }
+      50% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.85; }
+    }
+
+    /* ================= SCREEN 4: CANDLE STYLES =================== */
+    .candle-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .flame-hit-area {
+      width: 78px;
+      height: 94px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      z-index: 5;
+      margin-bottom: -4px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .flame {
+      width: 28px;
+      height: 46px;
+      background: radial-gradient(circle at 50% 70%, #fffbeb 15%, #fbbf24 50%, #f97316 85%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 24px #fbbf24, 0 0 48px rgba(249, 115, 22, 0.75);
+      transform-origin: bottom center;
+      animation: flicker 0.25s infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .flame.blown {
+      opacity: 0;
+      transform: scale(0.2);
+      pointer-events: none;
+    }
+
+    .smoke {
+      position: absolute;
+      bottom: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(226, 232, 240, 0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.active {
+      animation: smokeRise 1.1s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      0% { transform: rotate(-3deg) scale(1); }
+      50% { transform: rotate(3deg) scale(1.06, 0.96); }
+      100% { transform: rotate(-2deg) scale(0.97, 1.05); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.75; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-65px) translateX(14px) scale(2.2); }
+    }
+
+    .wick {
+      width: 4px;
+      height: 12px;
+      background: #1e293b;
+    }
+
+    .candle-body {
+      width: 68px;
+      height: 165px;
+      border-radius: 12px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f43f5e,
+        #f43f5e 12px,
+        #fda4af 12px,
+        #fda4af 24px
+      );
+      box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.25), 0 14px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .candle-plate {
+      width: 120px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #94a3b8, #e2e8f0, #94a3b8);
+      margin-top: 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ================= SCREEN 5: BOUQUET STYLES ================== */
+    .bouquet-box {
+      cursor: pointer;
+      padding: 18px 28px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px dashed rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s ease, background 0.25s ease;
+      user-select: none;
+      margin-top: 10px;
+    }
+
+    .bouquet-box:hover {
+      transform: scale(1.06);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .bouquet-svg {
+      width: clamp(170px, 34vw, 240px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.35));
+    }
+
+    .tap-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* ================= SCREEN 6: 3-TIER WHITE CAKE + DIET COKE ===== */
+    .cake-scene {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 36px;
+      margin-top: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tiered-cake-stage {
+      position: relative;
+      width: 270px;
+      height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .cake-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .tier {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .tier-half {
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Layer 1 (Top) */
+    .tier-top {
+      width: 118px;
+      height: 54px;
+      z-index: 3;
+    }
+    .tier-top .tier-half {
+      width: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 70%, #e2e8f0 100%);
+      border-top: 4px solid #fff1f2;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+    }
+    .tier-top .tier-half.left { border-radius: 14px 0 0 8px; }
+    .tier-top .tier-half.right { border-radius: 0 14px 8px 0; }
+
+    /* Layer 2 (Middle) */
+    .tier-mid {
+      width: 168px;
+      height: 62px;
+      margin-top: -2px;
+      z-index: 2;
+    }
+    .tier-mid .tier-half {
+      width: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 75%, #cbd5e1 100%);
+      border-top: 4px solid #ffe4e6;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+    .tier-mid .tier-half.left { border-radius: 14px 0 0 8px; }
+    .tier-mid .tier-half.right { border-radius: 0 14px 8px 0; }
+
+    /* Layer 3 (Bottom) */
+    .tier-base {
+      width: 222px;
+      height: 72px;
+      margin-top: -2px;
+      z-index: 1;
+    }
+    .tier-base .tier-half {
+      width: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 75%, #cbd5e1 100%);
+      border-top: 4px solid #e2e8f0;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+    .tier-base .tier-half.left { border-radius: 16px 0 0 10px; }
+    .tier-base .tier-half.right { border-radius: 0 16px 10px 0; }
+
+    .tier-trim {
+      position: absolute;
+      bottom: 7px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+    }
+
+    .pearl {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f43f5e;
+      box-shadow: 0 0 6px rgba(244, 63, 94, 0.5);
+    }
+
+    .pearl:nth-child(even) {
+      background: #38bdf8;
+    }
+
+    .cake-stand {
+      width: 252px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #cbd5e1, #ffffff, #94a3b8);
+      margin-top: 2px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .cake-cut-line {
+      position: absolute;
+      top: 42px;
+      bottom: 14px;
+      width: 3px;
+      background: rgba(239, 68, 68, 0.85);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+
+    .cake-cut-line.hidden {
+      opacity: 0;
+    }
+
+    .cake-cut-active .tier-half.left {
+      transform: translateX(-28px) rotate(-6deg);
+    }
+
+    .cake-cut-active .tier-half.right {
+      transform: translateX(28px) rotate(6deg);
+    }
+
+    /* Diet Coke Bottle */
+    .diet-coke-bottle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.6s ease;
+    }
+
+    .bottle-cap {
+      width: 24px;
+      height: 14px;
+      border-radius: 4px 4px 1px 1px;
+      background: linear-gradient(90deg, #cbd5e1, #f8fafc, #94a3b8);
+      border: 1px solid #64748b;
+    }
+
+    .bottle-neck {
+      width: 20px;
+      height: 26px;
+      background: linear-gradient(90deg, rgba(226, 232, 240, 0.45), rgba(255, 255, 255, 0.75), rgba(148, 163, 184, 0.4));
+      border-left: 1px solid rgba(255, 255, 255, 0.45);
+      border-right: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .bottle-body {
+      width: 62px;
+      height: 148px;
+      border-radius: 14px 14px 18px 18px;
+      background: linear-gradient(180deg, #3b1d14 0%, #24110b 32%, #24110b 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 6px 0 12px rgba(255, 255, 255, 0.14), 0 12px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .diet-coke-label {
+      width: 100%;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 6px;
+      padding: 8px 4px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .diet-coke-label .diet-tag {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #dc2626;
+      text-transform: uppercase;
+    }
+
+    .diet-coke-label .coke-tag {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .final-wish {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .final-wish.show {
+      display: flex;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .birthday-banner {
+      font-size: clamp(2.1rem, 6.5vw, 4rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #fbbf24, #f472b6, #38bdf8, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+    }
+    /* =========================================================== */
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ================= SCREEN 1: TEASING ENTRY ================= -->
+  <div id="screen1" class="screen active">
+    <h1 id="s1-title">Hey Arman! 👀<br>Do you want to open this?</h1>
+    <p id="s1-sub" class="subtext">Choose carefully...</p>
+
+    <div class="btn-area" id="s1-btn-area">
+      <button id="s1-yes" class="btn-yes">Yes</button>
+      <button id="s1-no" class="btn-no">No</button>
+    </div>
+  </div>
+  <!-- ============================================================= -->
+
+  <!-- ================= SCREEN 2: PHOTOS + SECOND TEASE ============= -->
+  <div id="screen2" class="screen">
+    <h1>Look who it is! 📸</h1>
+    <p class="subtext">Some special memories before the real surprise...</p>
+
+    <div class="photo-grid" id="photo-grid"></div>
+
+    <div class="next-question">Do you want to go ahead?</div>
+    <p id="s2-sub" class="subtext">Think before you tap...</p>
+
+    <div class="btn-area" id="s2-btn-area">
+      <button id="s2-yes" class="btn-yes">Yes</button>
+      <button id="s2-no" class="btn-no">No</button>
+    </div>
+  </div>
+  <!-- ============================================================= -->
+
+  <!-- ================= SCREEN 3: COUNTDOWN (3, 2, 1) ============= -->
+  <div id="screen3" class="screen">
+    <div class="countdown-label">Get ready for the surprise...</div>
+    <div id="countdown-num" class="countdown-number">3</div>
+  </div>
+  <!-- ============================================================= -->
+
+  <!-- ================= SCREEN 4: CANDLE FLAME CLICK ============== -->
+  <div id="screen4" class="screen">
+    <h1>Make a Wish! 🕯️</h1>
+    <p id="candle-hint" class="subtext">Tap on the candle flame to blow it out...</p>
+
+    <div class="candle-wrapper">
+      <div id="flame-hit" class="flame-hit-area" title="Tap the flame">
+        <div id="candle-flame" class="flame"></div>
+        <div id="candle-smoke" class="smoke"></div>
+      </div>
+      <div class="wick"></div>
+      <div class="candle-body"></div>
+      <div class="candle-plate"></div>
+    </div>
+  </div>
+  <!-- ============================================================= -->
+
+  <!-- ================= SCREEN 5: CELEBRATION + BOUQUET =========== -->
+  <div id="screen5" class="screen">
+    <h1>Party Time! 🎉</h1>
+    <p class="subtext">A colourful bouquet just for you — tap on it to continue!</p>
+
+    <div id="bouquet-btn" class="bouquet-box" title="Tap the bouquet">
+      <svg class="bouquet-svg" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg">
+        <path d="M110 115 L75 170 M110 115 L110 175 M110 115 L145 170" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="72" cy="122" rx="18" ry="8" transform="rotate(-25 72 122)" fill="#16a34a"/>
+        <ellipse cx="148" cy="122" rx="18" ry="8" transform="rotate(25 148 122)" fill="#16a34a"/>
+        <circle cx="72" cy="82" r="24" fill="#f43f5e"/>
+        <circle cx="72" cy="82" r="9" fill="#fef08a"/>
+        <circle cx="110" cy="62" r="27" fill="#a855f7"/>
+        <circle cx="110" cy="62" r="10" fill="#fde047"/>
+        <circle cx="148" cy="82" r="24" fill="#ec4899"/>
+        <circle cx="148" cy="82" r="9" fill="#fef08a"/>
+        <circle cx="92" cy="102" r="20" fill="#f97316"/>
+        <circle cx="92" cy="102" r="7" fill="#fffbeb"/>
+        <circle cx="128" cy="102" r="20" fill="#38bdf8"/>
+        <circle cx="128" cy="102" r="7" fill="#fffbeb"/>
+        <polygon points="58,125 162,125 136,218 84,218" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+        <path d="M88 165 Q110 176 132 165" stroke="#ef4444" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="110" cy="169" r="7" fill="#dc2626"/>
+      </svg>
+      <div class="tap-badge">Tap Bouquet ✨</div>
+    </div>
+  </div>
+  <!-- ============================================================= -->
+
+  <!-- ================= SCREEN 6: 3-TIER WHITE CAKE + DIET COKE === -->
+  <div id="screen6" class="screen">
+    <h1 id="cake-instruction">Tap or swipe to cut the cake 🔪🎂</h1>
+    <p id="cake-sub" class="subtext">3-layer white cake + chilled Diet Coke for Arman!</p>
+
+    <div id="cake-scene" class="cake-scene" title="Tap or swipe to cut the cake">
+      <div id="tiered-cake-stage" class="tiered-cake-stage">
+        <div id="cake-cut-line" class="cake-cut-line"></div>
+        <div id="cake-stack" class="cake-stack">
+          <div class="tier tier-top">
+            <div class="tier-half left"></div>
+            <div class="tier-half right"></div>
+          </div>
+          <div class="tier tier-mid">
+            <div class="tier-half left"></div>
+            <div class="tier-half right"></div>
+            <div class="tier-trim">
+              <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
+            </div>
+          </div>
+          <div class="tier tier-base">
+            <div class="tier-half left"></div>
+            <div class="tier-half right"></div>
+            <div class="tier-trim">
+              <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
+            </div>
+          </div>
+        </div>
+        <div class="cake-stand"></div>
+      </div>
+
+      <div class="diet-coke-bottle" aria-label="Diet Coke Bottle">
+        <div class="bottle-cap"></div>
+        <div class="bottle-neck"></div>
+        <div class="bottle-body">
+          <div class="diet-coke-label">
+            <span class="diet-tag">DIET</span>
+            <span class="coke-tag">COKE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="final-wish" class="final-wish">
+      <div class="birthday-banner">Happy Birthday Arman! 🎉🎂🥤</div>
+      <p class="subtext">3-tier cake cut & Diet Coke served — wishing you an amazing year ahead!</p>
+    </div>
+  </div>
+  <!-- ============================================================= -->
+
+  <script>
+    const PHOTO_LIST = [
+      "photos/photo1.jpg",
+      "photos/photo2.jpg",
+      "photos/photo3.jpg",
+      "photos/photo4.jpg",
+      "photos/photo5.jpg",
+      "photos/photo6.jpg",
+      "photos/photo7.jpg",
+      "photos/photo8.jpg",
+      "photos/photo9.jpg",
+      "photos/photo10.jpg",
+      "photos/photo11.jpg",
+      "photos/photo12.jpg"
+    ];
+
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    /* ---------------- CONFETTI CELEBRATION ENGINE ---------------- */
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(durationMs = 3500) {
+      const colors = ['#f43f5e', '#fbbf24', '#38bdf8', '#4ade80', '#c084fc', '#fb7185'];
+      for (let i = 0; i < 140; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 10,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18
+        });
+      }
+
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+
+      setTimeout(() => {
+        confettiPieces = [];
+      }, durationMs);
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiAnimId = null;
+      }
+    }
+
+    /* ---------------- TEASING BUTTON LOGIC ---------------- */
+    function makeTeasingButton(yesBtn, container, subtextEl) {
+      let attempts = 0;
+      const messages = [
+        "Nice try! Not so fast 😜",
+        "Oops, missed it!",
+        "Wrong button bro 😂",
+        "Are you sure you want to click Yes?",
+        "Try the other one maybe? 👀"
+      ];
+
+      function dodge(e) {
+        if (e) e.preventDefault();
+        attempts++;
+
+        const maxX = container.clientWidth - yesBtn.offsetWidth - 10;
+        const maxY = container.clientHeight - yesBtn.offsetHeight - 10;
+        const randX = Math.max(0, Math.floor(Math.random() * maxX));
+        const randY = Math.max(0, Math.floor(Math.random() * maxY));
+
+        const scales = [1.22, 0.82, 1.3, 0.88, 1.18];
+        const randomScale = scales[attempts % scales.length];
+
+        yesBtn.style.position = 'absolute';
+        yesBtn.style.left = randX + 'px';
+        yesBtn.style.top = randY + 'px';
+        yesBtn.style.transform = `scale(${randomScale})`;
+
+        subtextEl.textContent = messages[attempts % messages.length];
+      }
+
+      yesBtn.addEventListener('mouseover', dodge);
+      yesBtn.addEventListener('touchstart', dodge, { passive: false });
+      yesBtn.addEventListener('click', dodge);
+    }
+
+    // Screen 1
+    makeTeasingButton(
+      document.getElementById('s1-yes'),
+      document.getElementById('s1-btn-area'),
+      document.getElementById('s1-sub')
+    );
+    document.getElementById('s1-no').addEventListener('click', () => goToScreen('screen2'));
+
+    // Screen 2
+    const photoGrid = document.getElementById('photo-grid');
+    PHOTO_LIST.forEach((src, index) => {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      card.innerHTML = `<img src="${src}" alt="Arman Photo ${index + 1}" />`;
+      photoGrid.appendChild(card);
+    });
+
+    makeTeasingButton(
+      document.getElementById('s2-yes'),
+      document.getElementById('s2-btn-area'),
+      document.getElementById('s2-sub')
+    );
+
+    // Screen 3 Countdown (3 -> 2 -> 1 -> Screen 4)
+    let countdownTimer = null;
+    function startCountdown() {
+      clearInterval(countdownTimer);
+      const numEl = document.getElementById('countdown-num');
+      let current = 3;
+
+      function renderNumber(val) {
+        numEl.textContent = val;
+        numEl.style.animation = 'none';
+        void numEl.offsetWidth;
+        numEl.style.animation = 'popCount 0.9s ease';
+      }
+
+      renderNumber(current);
+
+      countdownTimer = setInterval(() => {
+        current--;
+        if (current > 0) {
+          renderNumber(current);
+        } else {
+          clearInterval(countdownTimer);
+          resetCandle();
+          goToScreen('screen4');
+        }
+      }, 1000);
+    }
+
+    document.getElementById('s2-no').addEventListener('click', () => {
+      goToScreen('screen3');
+      startCountdown();
+    });
+
+    // Screen 4 Candle Flame Click
+    const flameHit = document.getElementById('flame-hit');
+    const candleFlame = document.getElementById('candle-flame');
+    const candleSmoke = document.getElementById('candle-smoke');
+    const candleHint = document.getElementById('candle-hint');
+    let flameBlown = false;
+
+    function resetCandle() {
+      flameBlown = false;
+      candleFlame.classList.remove('blown');
+      candleSmoke.classList.remove('active');
+      candleHint.textContent = "Tap on the candle flame to blow it out...";
+    }
+
+    flameHit.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (flameBlown) return;
+      flameBlown = true;
+
+      candleFlame.classList.add('blown');
+      candleSmoke.classList.remove('active');
+      void candleSmoke.offsetWidth;
+      candleSmoke.classList.add('active');
+      candleHint.textContent = "Wish made! Moving ahead...";
+
+      setTimeout(() => {
+        goToScreen('screen5');
+        launchConfetti(3200);
+      }, 1050);
+    });
+
+    // Screen 5 Bouquet Tap -> Screen 6 Cake
+    document.getElementById('bouquet-btn').addEventListener('click', () => {
+      resetCake();
+      goToScreen('screen6');
+    });
+
+    // Screen 6 Cake Cutting -> Happy Birthday Arman
+    const cakeScene = document.getElementById('cake-scene');
+    const cakeStack = document.getElementById('cake-stack');
+    const cakeCutLine = document.getElementById('cake-cut-line');
+    const cakeInstruction = document.getElementById('cake-instruction');
+    const cakeSub = document.getElementById('cake-sub');
+    const finalWish = document.getElementById('final-wish');
+    let cakeCut = false;
+
+    function resetCake() {
+      cakeCut = false;
+      cakeStack.classList.remove('cake-cut-active');
+      cakeCutLine.classList.remove('hidden');
+      cakeScene.style.display = 'flex';
+      cakeInstruction.style.display = 'block';
+      cakeInstruction.textContent = "Tap or swipe to cut the cake 🔪🎂";
+      cakeSub.style.display = 'block';
+      cakeSub.textContent = "3-layer white cake + chilled Diet Coke for Arman!";
+      finalWish.classList.remove('show');
+    }
+
+    function triggerCakeCut() {
+      if (cakeCut) return;
+      cakeCut = true;
+
+      cakeCutLine.classList.add('hidden');
+      cakeStack.classList.add('cake-cut-active');
+      cakeInstruction.textContent = "Cake Cut! 🎉";
+      cakeSub.style.display = 'none';
+      launchConfetti(4500);
+
+      setTimeout(() => {
+        cakeScene.style.display = 'none';
+        cakeInstruction.style.display = 'none';
+        finalWish.classList.add('show');
+      }, 850);
+    }
+
+    cakeScene.addEventListener('click', triggerCakeCut);
+    cakeScene.addEventListener('touchmove', triggerCakeCut, { passive: true });
+  </script>
+
+</body>
+</html>
